@@ -1,0 +1,9 @@
+Lean 4.36.0 export 3.1.0
+SHA256 6a12ef99e6cd712856a712a86d689c20b1ac8dd30e65de6501e2c63572646c40
+1985 declarations, 132370 expressions
+Allowed axiom signatures verified: Classical.choice, Quot.sound, propext
+erdos_595 reaches 1923 declarations including itself
+  Reachable axioms: Classical.choice, Quot.sound, propext
+erdos595_theorem_one reaches 1922 declarations including itself
+  Reachable axioms: Classical.choice, Quot.sound, propext
+PASS: dependency scan only. Replay the export with a kernel to check the proofs.

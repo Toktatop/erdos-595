@@ -1,0 +1,99 @@
+Erdos595.lean sha256 3f51e6147c5b7288177e6fa312f613fd42276346be76801566db667421326a38
+AuditUniverse.lean sha256 ae42faff27afd5a17a02be0f631a32be260c93302dd39f2869f7282848180f42
+lean-toolchain sha256 098e66771dc0db1bb11f2ee26d94fdfd4385f6955e3e3f44431aa87a97c1cd96
+nanoda.json sha256 750c2709ff8ea98af67cf0a282b3e10c7aa8135957d8aa47bf5680dea25d766d
+$ lean --version
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+$ lean -DwarningAsError=true -t0 -o Erdos595.olean Erdos595.lean
+'erdos595_arrow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'erdos595_theorem_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'erdos_595' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ lean -DwarningAsError=true -t0 -o AuditUniverse.olean AuditUniverse.lean
+'IndependentAuditUniverse.audit' depends on axioms: [propext, Classical.choice, Quot.sound]
+IndependentAuditUniverse.audit.{u} :
+  Exists.{u + 2} fun V =>
+    Exists.{u + 1} fun G => Infinite.{u} V ∧ ¬HasClique.{u} G 4 ∧ ¬CountableUnionOfTriangleFree.{u} G
+PASS: standalone Lean proof and graph translation
+$ leanchecker --verbose Erdos595 AuditUniverse
+replaying AuditUniverse
+replaying Erdos595
+$ leanexport Erdos595 -- erdos_595 erdos595_theorem_one
+proof.ndjson sha256 6a12ef99e6cd712856a712a86d689c20b1ac8dd30e65de6501e2c63572646c40
+$ leanchecker --from-export proof.ndjson
+Lean default kernel accepts the solution
+$ nanoda_bin nanoda.json
+theorem erdos_595 :
+  Exists
+    (fun (V : Type 0) =>
+    Exists
+      (fun (G : V → V → Prop) =>
+      And (Not (Exists (fun (f : V → Nat) => Function.Injective f)))
+        (And (forall {{i j : V}}, G i j → G j i)
+          (And (forall (i : V), Not (G i i))
+            (And
+              (forall (x : Fin (OfNat.ofNat 4) → V),
+              (forall (i j : Fin (OfNat.ofNat 4)), Ne i j → G (x i) (x j)) → False)
+              (Not
+                (Exists
+                  (fun (R : Nat → V → V → Prop) =>
+                  And (forall (n : Nat) (x y z : V), R n x y → R n y z → R n x z → False)
+                    (forall (x y : V), G x y → Exists (fun (n : Nat) => R n x y)))))))))) :=
+  _
+
+theorem erdos595_theorem_one :
+  Exists
+    (fun (V : Type 0) =>
+    Exists
+      (fun (G : V → V → Prop) =>
+      And (Not (Exists (fun (f : V → Nat) => Function.Injective f)))
+        (And (forall {{i j : V}}, G i j → G j i)
+          (And (forall (i : V), Not (G i i))
+            (And
+              (forall (x : Fin (OfNat.ofNat 4) → V),
+              (forall (i j : Fin (OfNat.ofNat 4)), Ne i j → G (x i) (x j)) → False)
+              (And (Nonempty (ConeFusion.Schedule V))
+                (forall (s : ConeFusion.Schedule V) (g : V → V → Nat),
+                Exists
+                  (fun (w : V) =>
+                  Exists
+                    (fun (d : Nat) =>
+                    forall (h : V → Nat),
+                    Exists
+                      (fun (x : V) =>
+                      Exists
+                        (fun (y : V) =>
+                        And (ConeFusion.Schedule.lt s x y)
+                          (And (ConeFusion.Schedule.lt s y w)
+                            (And (G x y)
+                              (And (G y w)
+                                (And (G x w)
+                                  (And (Eq (g x y) d)
+                                    (And (Eq (g y w) d) (And (Eq (g x w) d) (Eq (h x) (h y)))))))))))))))))))) :=
+  _
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+Checked 1985 declarations with no errors
+PASS: both export replays
+$ leanchecker --from-export control.ndjson
+Exit 1 (rejection required)
+Lean default kernel rejects the solution: while replaying declaration 'erdos_595':
+(kernel) declaration type mismatch, 'erdos_595' has type
+  Prop
+but it is expected to have type
+  Exists fun V =>
+    Exists fun G =>
+      And (Not (Exists fun f => Function.Injective f))
+        (And (∀ ⦃i j : V⦄, G i j → G j i)
+          (And (∀ (i : V), Not (G i i))
+            (And (∀ (x : F
+$ nanoda_bin control.json
+Exit 101 (rejection required)
+thread 'main' (18384) panicked at src\tc.rs:955:71:
+assertion failed: self.def_eq(u, v)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+PASS: both checkers rejected the wrong proof
