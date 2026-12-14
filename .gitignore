@@ -1,0 +1,10 @@
+*.olean
+*.olean.*
+*.ilean
+*.pyc
+__pycache__/
+Mathlib/formal-595/
+Standalone/results*/
+Paper/*.log
+Paper/*.aux
+Paper/*.out
