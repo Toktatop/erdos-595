@@ -1,0 +1,5 @@
+leanchecker --fresh --verbose Erdos595
+Erdos595.lean SHA256 
+3F51E6147C5B7288177E6FA312F613FD42276346BE76801566DB667421326A38
+replaying Erdos595 with --fresh
+exit 0
