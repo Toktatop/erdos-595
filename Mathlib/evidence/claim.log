@@ -1,0 +1,4 @@
+def Erdos595.IsCountableUnionOfTriangleFree.{u_1} : {V : Type u_1} → SimpleGraph V → Prop :=
+fun {V} G => ∃ H, (∀ (i : ℕ), (H i).CliqueFree 3) ∧ G = ⨆ i, H i
+'Erdos595.erdos_595' depends on axioms: [propext, Classical.choice, Quot.sound]
+'checked_595' depends on axioms: [propext, Classical.choice, Quot.sound]

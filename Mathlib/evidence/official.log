@@ -1,0 +1,3 @@
+Erdos595.erdos_595.{u_1} :
+  ∃ V, ∃ (_ : Infinite.{u_1 + 1} V), ∃ G, CliqueFree.{u_1} G 4 ∧ ¬Erdos595.IsCountableUnionOfTriangleFree.{u_1} G
+'Erdos595.erdos_595' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,40 @@
+Formal Conjectures 4e127f6ac19a4dab364af1e8d6cb43a23d47067a
+Mathlib d13f23b723b8a846827a245b89c10fc7d3f11612
+Source Git blob f3ba298fc9ad2a2d8d0d1f767e5449d574627ca8
+MATCH. Full definition and theorem signature copied verbatim from the pinned file.
+def IsCountableUnionOfTriangleFree {V : Type*} (G : SimpleGraph V) : Prop :=
+  ∃ H : ℕ → SimpleGraph V, (∀ i, (H i).CliqueFree 3) ∧ G = ⨆ i, H i
+theorem erdos_595 :
+    ∃ (V : Type*) (_ : Infinite V) (G : SimpleGraph V),
+      G.CliqueFree 4 ∧ ¬IsCountableUnionOfTriangleFree G := by
+lean-toolchain sha256 d5edba4e4b8faad9c1baeadb265716d20d03be4d1a2647dc5e35b0c0325bea7b
+Erdos595.lean sha256 3f51e6147c5b7288177e6fa312f613fd42276346be76801566db667421326a38
+Official595.lean sha256 0529a2d18004651e7ba9cd1836b9419694a1e12e8a94e16644961a0820720a9b
+CheckStatement.lean sha256 8c1a109ffde18cc25a397650eec5b94f7952297a2428894305bf1f0ec7dc3060
+$ lean --version
+Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+$ lean -t0 -DwarningAsError=true -o Erdos595.olean Erdos595.lean
+'erdos595_arrow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'erdos595_theorem_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'erdos_595' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ lean -t0 -DwarningAsError=true -o Official595.olean Official595.lean
+Erdos595.erdos_595.{u_1} :
+  ∃ V, ∃ (_ : Infinite.{u_1 + 1} V), ∃ G, CliqueFree.{u_1} G 4 ∧ ¬Erdos595.IsCountableUnionOfTriangleFree.{u_1} G
+'Erdos595.erdos_595' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ lean -t0 -DwarningAsError=true -o CheckStatement.olean CheckStatement.lean
+def Erdos595.IsCountableUnionOfTriangleFree.{u_1} : {V : Type u_1} → SimpleGraph V → Prop :=
+fun {V} G => ∃ H, (∀ (i : ℕ), (H i).CliqueFree 3) ∧ G = ⨆ i, H i
+'Erdos595.erdos_595' depends on axioms: [propext, Classical.choice, Quot.sound]
+'checked_595' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS. Public theorem and expanded definition compiled using only the three standard axioms.
+$ lean -t0 -DwarningAsError=true BadProof.lean
+BadProof.lean:72:2: error: Type mismatch
+  True.intro
+has type
+  True
+but is expected to have type
+  ∃ V, ∃ (_ : Infinite V), ∃ G, G.CliqueFree 4 ∧ ¬IsCountableUnionOfTriangleFree G
+Erdos595.erdos_595.{u_1} :
+  ∃ V, ∃ (_ : Infinite.{u_1 + 1} V), ∃ G, CliqueFree.{u_1} G 4 ∧ ¬Erdos595.IsCountableUnionOfTriangleFree.{u_1} G
+'Erdos595.erdos_595' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+PASS. The negative control was rejected as required.
