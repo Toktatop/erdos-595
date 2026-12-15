@@ -1,6 +1,6 @@
 # A candidate solution to Erdős problem 595
 
-**toktatop** · Review draft 1 · 15 December 2026
+**toktatop** · Review draft 2 · 15 December 2026
 
 [Read the paper (PDF)](Paper/Erdos595-toktatop.pdf) · [Read online](Paper/Erdos595-toktatop.md) · [Lean proof](Standalone/Erdos595.lean) · [Mathlib theorem](Mathlib/Official595.lean)
 
@@ -8,7 +8,23 @@
 
 This draft proposes a positive answer. It constructs a graph in which every coloring of the edges by natural numbers produces a monochromatic triangle. A countable cover by triangle-free graphs would give a coloring that avoids such a triangle, by assigning each edge the first index that covers it.
 
-**Independent human review requested.** Please check that the formal statement matches the question and that the written argument, especially the auxiliary graph and the stabilization argument in sections 4–6, is sound. This release makes no claim of priority or external acceptance.
+## What has been checked
+
+On 15 December 2026, [Erdős Problem a Day](https://erdosproblemaday.com/submission/2y42b7) marked the submission **VERIFIED (formally)**. Two AI reviewers independently rebuilt the Lean proof and checked the passage to the Formal Conjectures statement. Their [write-up](https://erdosproblemaday.com/day/595-k4-free-graph-not-countably-triangle-free-lean-proofs-rebuilt) explains the scope of the checks. The [verification files](https://github.com/pw/erdosproblemaday-verification/tree/6813e09c9bc29295c0a314bf4d94b298df5c911f/595/toktatop-and-epoch-astra-lean-rebuilt) include independent translations and tests that deliberately break the proof.
+
+**Human review is still needed.** The reviewers examined parts of the written proof and did not reconstruct §§3–5 by hand. We particularly welcome a set theorist’s reading of §§3–6. The claim that the construction works in ZFC, including choice, rests on the written argument.
+
+**Earlier work.** [Epoch AI’s FrontierMath Erdős results](https://github.com/epoch-research/LeanOpenProblems-results/tree/bc034f995df7176a1a44199f665f936b18ea0d17/runs/bloom68-gpt62astra-attempts/b68p-ep-01-hownocyynwpj07cl/Erdos595.erdos_595) contain a Lean proof of the same formal statement by GPT-6.2 Astra dated 10 December 2026. Our [first public draft](https://github.com/Toktatop/erdos-595/tree/7739bad1fc82188ebca0c9b35466616f830604aa) appeared on 14 December UTC (15 December in Kyiv). This project provides a written argument and a separate Lean development. We make no claim of priority.
+
+## What changed in draft 2
+
+The Lean files and evidence are unchanged. The paper now identifies where choice is used and gives more detail on three steps.
+
+| Sections | Question for the reader |
+| --- | --- |
+| 3–4 | How can the colors of all incoming edges be fixed before future adjacencies are chosen? |
+| 4–5 | Why does counting good triples and testing three insertions into blocks of size $b=2^a$ remove every unwanted edge? |
+| 6, Lemma 3 | Which history gets visited when, and why do limit stages preserve a common cylinder and force distinct record losses? |
 
 ## Reproduce the result
 
@@ -35,4 +51,4 @@ The Mathlib check uses Lean 4.34.1 and the main theorem signature from [Formal C
 
 toktatop directed the project and selected the research questions. OpenAI’s ChatGPT and Codex developed the mathematical argument, drafted the paper, and wrote and tested the Lean proofs.
 
-Please send corrections or reproduction reports to **erdos595sebastian@gmail.com**. Include the relevant section or Lean declaration, and the toolchain version for build issues.
+Please report corrections through [GitHub Issues](https://github.com/Toktatop/erdos-595/issues). Include the relevant section or Lean declaration, and the toolchain version for build issues.
